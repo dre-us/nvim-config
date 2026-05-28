@@ -38,6 +38,10 @@ vim.opt.clipboard = "unnamedplus"  -- Usar portapapeles del sistema
 -- mouse
 vim.opt.mouse = "a"             -- Habilitar mouse en todos los modos
 
+-- splits
+vim.opt.splitright = true       -- Splits verticales a la derecha
+vim.opt.splitbelow = true       -- Splits horizontales abajo
+
 -- Números absolutos en modo insertar, relativos en modo normal
 vim.api.nvim_create_autocmd("InsertEnter", {
   pattern = "*",

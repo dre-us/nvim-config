@@ -50,3 +50,17 @@ keymap("n", "<leader>a", "za", { desc = "Toggle fold" })
 
 -- Explorador de archivos (toggle)
 keymap("n", "<leader>e", ":Lexplore<CR>", { desc = "Toggle netrw" })
+
+-- Sobrescribir keymaps de netrw para navegación entre ventanas
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "netrw",
+  callback = function()
+    local opts = { buffer = true, remap = true }
+    vim.keymap.set("n", "<C-h>", "<C-w>h", opts)
+    vim.keymap.set("n", "<C-j>", "<C-w>j", opts)
+    vim.keymap.set("n", "<C-k>", "<C-w>k", opts)
+    vim.keymap.set("n", "<C-l>", "<C-w>l", opts)
+    -- Navegación estilo nvim-tree
+    vim.keymap.set("n", "l", "<CR>", opts)  -- Abrir/expandir
+  end,
+})
