@@ -2,6 +2,7 @@ return {
   "mason-org/mason.nvim",
   dependencies = {
     "mason-org/mason-lspconfig.nvim",
+    "neovim/nvim-lspconfig",
   },
   config = function()
     require("mason").setup({
@@ -15,6 +16,16 @@ return {
     })
 
     require("mason-lspconfig").setup({
+      ensure_installed = {
+        "lua_ls",
+        "elixirls",
+        "gopls",
+        "rust_analyzer",
+        "pyright",
+        "clangd",
+        "ts_ls",
+        "zls",
+      },
       automatic_installation = true,
     })
 
@@ -48,8 +59,14 @@ return {
       "zls",
     }
 
-    for _, server in ipairs(servers) do
-      pcall(vim.lsp.enable, server)
-    end
+    vim.lsp.config("elixirls", {
+      filetypes = { "elixir", "heex" },
+    })
+
+    vim.lsp.config("gopls", {
+      filetypes = { "go", "gomod" },
+    })
+
+    vim.lsp.enable(servers)
   end,
 }
